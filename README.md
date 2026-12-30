@@ -48,14 +48,27 @@ The web development server is for building the site. To run it through the
 Cloudflare Worker locally, use `pnpm cf:dev`. Build the site with `pnpm build`.
 Deploy it to the Cloudflare account you are signed in to with `pnpm cf:deploy`.
 
+To try the sign-in page locally, copy
+`apps/cloudflare/.dev.vars.example` to `apps/cloudflare/.dev.vars`, then set
+`BETTER_AUTH_SECRET` to a random secret with at least 32 characters. For example,
+run `openssl rand -base64 32` to generate one. Apply local D1 migrations with
+`pnpm --filter @lot/cloudflare db:migrate:local`.
+
+New sign-ups are disabled until an email provider is configured. The login page
+needs an existing, verified Better Auth account.
+
 ## Project structure
 
 ```text
 apps/
   web/         SvelteKit website and API routes
-  cloudflare/  Cloudflare Worker configuration and entry point
+  cloudflare/  Cloudflare Worker, D1 migrations, and Wrangler configuration
 ```
 
-The Worker serves the website and API from one deployment. Cloudflare D1,
-payments, email, and account features can be added as their requirements are
-defined.
+The Worker serves the website and API from one deployment. It has an initial
+Cloudflare D1 schema for library data. Payments, email, and account features can
+be added as their requirements are defined.
+
+The initial D1 schema and its current design decisions are in
+[docs/database-schema.md](./docs/database-schema.md). It creates tables only;
+the spreadsheets in `data/` are not imported.

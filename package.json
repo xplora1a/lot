@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "postinstall": "pnpm --filter @lot/web exec svelte-kit sync",
     "dev:web": "pnpm --filter @lot/web dev",
     "build": "pnpm --filter @lot/web build",
     "check": "pnpm --filter @lot/web check && pnpm --filter @lot/web build && pnpm --filter @lot/cloudflare check",

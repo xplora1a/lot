@@ -10,7 +10,8 @@
   <p>Library of Things</p>
   <h1>Borrow more. Buy less.</h1>
   <p>
-    Find useful things to borrow from your local library. The catalogue and
+    Find useful things to borrow from your local Library of Things. The catalogue and
     reservations will be here as this service takes shape.
   </p>
+  <a href="/login">Sign in</a>
 </main>

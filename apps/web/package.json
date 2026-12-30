@@ -9,9 +9,11 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
     "@sveltejs/adapter-cloudflare": "^7.2.9",
     "@sveltejs/kit": "^2.7.4",
     "@sveltejs/vite-plugin-svelte": "^4.0.0",
+    "better-auth": "^1.7.32",
     "svelte": "^5.1.9",
     "vite": "^5.4.10"
   },
