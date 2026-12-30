@@ -1,0 +1,46 @@
+node_modules
+.pnpm-store
+.pnpm-debug.log*
+
+# Build outputs
+dist
+build
+.svelte-kit
+.vite
+*.tsbuildinfo
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Local data & runtime
+data/
+uploads/
+*.log
+coverage/
+
+# Misc
+*.tar.gz
+*.bak
+.cache/
+
+# Personal scratchpads
+todo.md
+
+
+# Python bytecode, e.g. from running demo/seed.py
+__pycache__/
+*.pyc
+
+# Cloudflare Workers local state (wrangler dev, tests)
+.wrangler/
+apps/cloudflare/dist/
