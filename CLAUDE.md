@@ -25,14 +25,14 @@ any em dashes.
 
 ## Languages
 
-The hub is in English and French. Wrap every new or changed piece of
-user-facing text in `$t(…)` (or `tNow(…)` outside a component), and add its
-French to `packages/shared/src/i18n/fr.ts`. See "Languages" in
+The lot is in English. Wrap every new or changed piece of
+user-facing text in `$t(…)` (or `tNow(…)` outside a component). When other languages
+are added, and add its French to `packages/shared/src/i18n/fr.ts`. See "Languages" in
 `docs/how-it-works.md`.
 
 ## Releases
 
-Cafes install whatever is on `main` when they update, and each hub runs on its
+Libraries install whatever is on `main` when they update, and each lot runs on its
 own Cloudflare account. So only merge finished, tested work to `main`, keep
 database migrations safe to run on any older hub, and follow "Releasing a new
 version" in `docs/how-it-works.md` when making a release.

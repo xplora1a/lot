@@ -1,0 +1,16 @@
+{
+  "name": "library-of-things",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @lot/web dev",
+    "build": "pnpm --filter @lot/web build",
+    "check": "pnpm --filter @lot/web check && pnpm --filter @lot/web build && pnpm --filter @lot/cloudflare check",
+    "cf:dev": "pnpm --filter @lot/web build && pnpm --filter @lot/cloudflare dev",
+    "cf:deploy": "pnpm --filter @lot/web build && pnpm --filter @lot/cloudflare deploy"
+  }
+}
