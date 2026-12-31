@@ -48,14 +48,18 @@ The web development server is for building the site. To run it through the
 Cloudflare Worker locally, use `pnpm cf:dev`. Build the site with `pnpm build`.
 Deploy it to the Cloudflare account you are signed in to with `pnpm cf:deploy`.
 
-To try the sign-in page locally, copy
+To try registration and sign-in locally, copy
 `apps/cloudflare/.dev.vars.example` to `apps/cloudflare/.dev.vars`, then set
 `BETTER_AUTH_SECRET` to a random secret with at least 32 characters. For example,
 run `openssl rand -base64 32` to generate one. Apply local D1 migrations with
-`pnpm --filter @lot/cloudflare db:migrate:local`.
+`pnpm --filter @lot/cloudflare db:migrate:local`, then start the Worker with
+`pnpm cf:dev`.
 
-New sign-ups are disabled until an email provider is configured. The login page
-needs an existing, verified Better Auth account.
+The local email binding simulates delivery and logs the message details and saved
+email-body path in the Wrangler output; no email is sent. Open that file to get
+the verification link. Set `EMAIL_FROM` to an address on a domain onboarded with
+Cloudflare Email Service when configuring actual delivery. Locally, the example
+address is sufficient for inspecting the verification link.
 
 ## Project structure
 

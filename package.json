@@ -12,6 +12,6 @@
     "build": "pnpm --filter @lot/web build",
     "check": "pnpm --filter @lot/web check && pnpm --filter @lot/web build && pnpm --filter @lot/cloudflare check",
     "cf:dev": "pnpm --filter @lot/web build && pnpm --filter @lot/cloudflare dev",
-    "cf:deploy": "pnpm --filter @lot/web build && pnpm --filter @lot/cloudflare deploy"
+    "cf:deploy": "pnpm --filter @lot/web build && pnpm --filter @lot/cloudflare run deploy"
   }
 }

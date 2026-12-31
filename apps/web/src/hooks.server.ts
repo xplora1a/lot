@@ -12,7 +12,11 @@ export const handle: Handle = async ({ event, resolve }) => {
 
   if (
     isAuthRequest &&
-    (!env?.DB || !env.BETTER_AUTH_SECRET || (!isLocal && !env.BETTER_AUTH_URL))
+    (!env?.DB ||
+      !env.EMAIL ||
+      !env.EMAIL_FROM ||
+      !env.BETTER_AUTH_SECRET ||
+      (!isLocal && !env.BETTER_AUTH_URL))
   ) {
     return new Response('Authentication is not configured.', { status: 503 });
   }

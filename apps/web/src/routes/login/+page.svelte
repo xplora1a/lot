@@ -72,5 +72,7 @@
         {isSubmitting ? 'Signing in…' : 'Sign in'}
       </button>
     </form>
+
+    <p>New to the Library of Things? <a href="/register">Create an account</a>.</p>
   </section>
 </main>

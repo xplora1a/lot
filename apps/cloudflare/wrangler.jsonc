@@ -1,21 +1,45 @@
 {
-  "name": "lot-library",
-  "main": "src/worker.ts",
-  "compatibility_date": "2026-12-30",
-  "compatibility_flags": ["nodejs_compat"],
-  "assets": {
-    "directory": "../web/.svelte-kit/cloudflare",
-    "binding": "ASSETS"
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "lot-library",
-      "migrations_dir": "migrations"
-    }
-  ],
-  "workers_dev": true,
-  "observability": {
-    "enabled": true
-  }
+	"name": "lot-library",
+	"main": "src/worker.ts",
+	"compatibility_date": "2026-12-30",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": "../web/.svelte-kit/cloudflare",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "lot-library",
+			"migrations_dir": "migrations"
+		},
+		{
+			"binding": "lot_library",
+			"database_name": "lot-library",
+			"database_id": "d0e14f1e-7b7e-41dd-8ff2-51c7102e7255",
+			"remote": true
+		}
+	],
+	"send_email": [
+		{
+			"name": "EMAIL",
+			"remote": true
+		}
+	],
+	"vars": {
+		"BETTER_AUTH_URL": "https://dev.rlot.org.uk",
+		"EMAIL_FROM": "noreply@rlot.org.uk"
+	},
+	"routes": [
+		{
+			"pattern": "dev.rlot.org.uk",
+			"custom_domain": true
+		}
+	],
+	"workers_dev": false,
+	"observability": {
+		"enabled": true
+	}
 }

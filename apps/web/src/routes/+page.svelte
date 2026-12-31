@@ -13,5 +13,9 @@
     Find useful things to borrow from your local Library of Things. The catalogue and
     reservations will be here as this service takes shape.
   </p>
-  <a href="/login">Sign in</a>
+  <p>
+    <a href="/register">Create an account</a>
+    <span aria-hidden="true"> · </span>
+    <a href="/login">Sign in</a>
+  </p>
 </main>
