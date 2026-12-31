@@ -23,7 +23,6 @@
       });
 
       if (result.error) {
-        console.error('Signup returned an error: ', result.error);
         errorMessage = 'Unable to create account.';
         return;
       }
@@ -31,7 +30,6 @@
       confirmationMessage =
         'If an account can be created for this address, we’ll send a verification link. Check your inbox and spam folder.';
     } catch (error) {
-      console.error('Unexpected error during signup: ', error);
       errorMessage = 'Registration is unavailable. Please try again.';
     } finally {
       isSubmitting = false;
